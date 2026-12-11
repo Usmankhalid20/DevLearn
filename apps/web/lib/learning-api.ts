@@ -74,7 +74,7 @@ export const learningApi = {
     if (filters?.limit) params.append('limit', String(filters.limit));
     if (filters?.offset) params.append('offset', String(filters.offset));
     const query = params.toString() ? `?${params.toString()}` : '';
-    return apiClient<LearningSessionDto[]>(`/api/sessions${query}`);
+    return apiClient<LearningSessionDto[]>(`/api/learning/sessions${query}`);
   },
 
   async createSession(data: {
@@ -88,14 +88,14 @@ export const learningApi = {
     courseId?: string | null;
     resourceId?: string | null;
   }): Promise<LearningSessionDto> {
-    return apiClient<LearningSessionDto>('/api/sessions', {
+    return apiClient<LearningSessionDto>('/api/learning/sessions', {
       method: 'POST',
       body: JSON.stringify(data),
     });
   },
 
   async deleteSession(id: string): Promise<{ message: string }> {
-    return apiClient<{ message: string }>(`/api/sessions/${id}`, {
+    return apiClient<{ message: string }>(`/api/learning/sessions/${id}`, {
       method: 'DELETE',
     });
   },
